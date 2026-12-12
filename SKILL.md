@@ -1,8 +1,8 @@
 ---
 name: outcome-maxing
-description: Own a substantial product or software outcome through delivery and verification, or challenge a roadmap, release plan or estimate. Use for integrations, open-source reuse, replacing an existing app or component, implementing a Cauldron finding, end-to-end workflows, repeated rework, blocked retries, delusional prompting, 100x exploration or divide-by-30 exercises. Honor planning-only requests. Skip routine edits, standalone reviews and unrelated brainstorming.
+description: Own a substantial product or software outcome through delivery and verification, or challenge a roadmap, release plan or estimate. Use for integrations, open-source reuse audits, porting or replacing an app, matching a reference workflow step by step, implementing a Cauldron finding, end-to-end workflows, repeated rework, blocked retries, delusional prompting, 100x exploration or divide-by-30 exercises. Honor planning-only requests. For reuse audits alone, verify without editing. Skip routine edits, other standalone reviews and unrelated brainstorming.
 metadata:
-  version: "2026.12.12.7"
+  version: "2026.12.12.9"
 ---
 
 # Outcome Maxing
@@ -29,17 +29,29 @@ Start with the existing product, upstream capabilities, earlier working versions
 
 For a proposed custom component, name the user requirement, what the closest existing solution already does, and the observed gap. Prefer configuration, connection or selective reuse where they fit. Preserve ownership decisions. For example, an independently owned client can reuse an engine without requiring another desktop application at runtime. Test that boundary directly.
 
-### Use working software as a reference
+### Reuse the working implementation
 
 For a substantial integration, replacement or port, ask **which working system already does this, and what can we leave unchanged?** Answer before designing the replacement. Use existing evidence and keep the comparison as small as the decision permits.
+
+When reproducing behavior across apps, versions, hosts or languages, use [Outcome Maxing Alignment](references/replay.md) **before implementation**. Define the whole requested journey, follow its dependencies and capture expected transitions first. Use the same sequence to guide integration and acceptance. In a plan or read-only review stay within that mode.
 
 1. **Trace the working path.** Start with the user's named repositories, earlier working builds, upstream client, engine and tests. Follow one real action from input through the component that owns the state to the visible result and reopening. Record the relevant version, function or file and test in the existing work record. Identify exactly which layer the user wants to replace.
 2. **Use Cauldron's findings.** Reuse relevant mappings and evidence IDs. If discovery could change the choice, use Cauldron when available for the unresolved capability. Read available source first. Use Reverse Engineer Anything (REA) for an authorized artifact or runtime question that remains. Separate observed behavior, documented claims and inferred internals. A similar screen proves little about compatibility. Preserve license, attribution, access and privacy limits. Where code reuse is unavailable, use permitted observations to define expected behavior.
 3. **Map the mechanism.** Match inputs, state ownership, outputs, failure and recovery. Name the assumption most likely to break in the target. For example, an upstream desktop may own the window while a reusable function decides what a job status means. Keep the engine and borrow the function and its tests without inheriting the window. Where the closest example comes from another domain, explain what transfers and what does not.
 4. **Decide what to build.** Prefer a supported call or configuration, then a compatible dependency, licensed extraction or small adapter. Before writing a parallel implementation, identify the specific missing behavior and evidence that the closest existing path cannot supply it. If a reference is inaccessible, state the uncertainty and continue with the smallest reversible check. Reuse neither an upstream defect nor a dependency the user ruled out.
-5. **Compare before scaling up.** Run the same representative inputs through the reference and target when permitted. Include a normal result, a failure and a return or retry where relevant. Reuse the original tests and check an independent expected result. If execution is unavailable, use fixtures from verified examples and label that limit. Investigate the first unexplained difference. Retain the failing case, repair it, and verify the visible outcome. Explain intentional differences. Reserve full builds for changes or release checks that require them.
+5. **Compare before scaling up.** Reuse the original tests. Replay identical inputs and compare visible and retained state after each meaningful action. Include failure and recovery where relevant. Preserve the first divergence as a regression, fix its cause, rerun the sequence and prove the ordinary user path. State intended differences and remaining gaps. Reserve full builds for changes or release checks that require them.
 
 If the user has to point back to working code, or new code duplicates an existing responsibility, apply Outcome Maxing Recalibrate immediately when available. Otherwise perform the same comparison here. Keep useful jobs running and skip redundant discovery. Surface the decisive reuse, remaining gap and proof without asking the user to manage the process.
+
+### Reuse audit before replacement and at delivery
+
+Classify each significant capability by what the target actually uses. **Studied** means inspected or run separately, **inspired** means borrowed the idea, and **reimplemented** means wrote a replacement. None counts as code reuse. **Adapted** means modified original code, **extracted** means took an intact unit, **integrated** means invoked an existing dependency or service, and **inherited** means retained a working subsystem. Credit those four only with source, target caller and an observed target action. Mark incomplete evidence as unverified. Track reused tests separately.
+
+When the user says to use existing software, the first authorized implementation step is to call, import or adopt the largest compatible working unit and its relevant tests. Independently owned releases can pin a licensed copy and selectively adopt updates. Keep notices and original provenance. A different look or release schedule alone cannot justify a replacement.
+
+Before writing a substitute, stop that branch unless a bounded integration attempt failed or a documented requirement, dependency or permission rules out reuse. Cite the evidence, keep the usable remainder and justify only the new portion. Reassess if the blocker changes. Respect explicit requests for an independent implementation and label it honestly.
+
+At handoff trace the original revision and symbol through the actual caller into one observed action on the target build. Check a dependency, build record or invocation trace where applicable. An unused import, matching output or isolated demo is insufficient. Report the class, evidence, remaining custom work and reason in the existing result. For disputed claims use Recalibrate when available. Planning alone never authorizes integration.
 
 ## Ask for the largest outcome you can check
 

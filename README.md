@@ -24,6 +24,10 @@ A success toast wouldn't answer that question. Neither would a matching row coun
 
 For a planning request, it compares routes and proposes a test without changing files. For an authorized build, it makes the change, checks it through the real workflow, and fixes what the checks uncover. The 100× mark is a challenge to rethink the approach, not a performance claim.
 
+## Matching an existing app
+
+[Outcome Maxing Alignment](references/replay.md) is built into the core skill. For a port or replacement, it traces the original workflow, reuses compatible code and tests, then compares what users see and what gets saved after each step. The first mismatch becomes a regression test.
+
 ## Install in Codex
 
 From the root of the project where you want the skill:
@@ -32,6 +36,6 @@ From the root of the project where you want the skill:
 git clone https://github.com/aiuci/outcome-maxing.git .agents/skills/outcome-maxing
 ```
 
-Open that project in Codex and invoke `$outcome-maxing` with your task. The skill is a Markdown file with no executable dependencies.
+Open that project in Codex and invoke `$outcome-maxing` with your task. Keep the references folder alongside SKILL.md. The skill uses Markdown and has no executable dependencies.
 
 [Read the complete instructions and source credits →](SKILL.md)
