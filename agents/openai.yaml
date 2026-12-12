@@ -1,0 +1,14 @@
+interface:
+  display_name: Outcome Maxing
+  short_description: Find a bigger win, cut avoidable work, and verify the result
+  default_prompt: Use $outcome-maxing to challenge my plan, deliver the strongest
+    version within scope, and show me what you verified.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
