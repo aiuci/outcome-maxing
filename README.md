@@ -1,33 +1,37 @@
 # Outcome Maxing
 
-![Outcome Maxing red 100× logo](assets/outcome-maxing.webp)
+**Give Codex a finish line it can prove.**
 
-A free agent skill for taking a substantial goal all the way to a working, verified result. Define what “done” looks like, find the shortest path that holds up, and test it where the user will actually use it.
+A free skill for the jobs that usually take five follow-ups: shipping a workflow, fixing a failure that keeps coming back, or figuring out which part of an ambitious plan is actually worth building.
 
-[Read the skill](SKILL.md)
+[Install in Codex](#install-in-codex) · [See an example](#try-it-on-a-real-task) · [Read the skill](SKILL.md)
 
-## When to use it
+![Outcome Maxing: the red 100× mark, double underline, and checkmark on the black-and-white brand reveal](assets/outcome-maxing-reveal.png)
 
-- **Ship a workflow end to end.** Find the riskiest assumption, prove one real case, and finish the rest without making the user steer every step.
-- **Challenge a roadmap.** Ask what work could disappear altogether, what would have to be true to deliver sooner, and which assumption is cheapest to test.
-- **Recover a stuck build.** Reuse what already works, reproduce the smallest failure, and verify that the fix solves the original problem.
+## Try it on a real task
 
-100× and divide-by-30 are ways to challenge assumptions, not promises about speed or results. Planning requests stay planning requests.
+Your CSV importer works on a clean run. Then the app closes halfway through. Can someone reopen it and finish without losing a row or importing one twice?
 
-## Use it in Codex
+> Use $outcome-maxing to make this CSV import resumable. Interrupt it halfway through with a disposable file, reopen the app, and resume through the normal UI. Compare the final row IDs and values to the original. Tell me what you proved and what you couldn't check.
 
-Clone this repository into your project's `.agents/skills/outcome-maxing` directory:
+A success toast wouldn't answer that question. Neither would a matching row count if one row were skipped and another imported twice.
+
+## What it asks Codex to do
+
+1. **Define done.** Name the result someone should be able to use and what must still work afterward.
+2. **Find the shortest credible route.** Check what already works before building another version. When a plan is too big, ask which step can disappear entirely.
+3. **Try to break the result.** Test the normal path and a failure that matters. Report what passed, what failed, and what wasn't tested.
+
+For a planning request, it compares routes and proposes a test without changing files. For an authorized build, it makes the change, checks it through the real workflow, and fixes what the checks uncover. The 100× mark is a challenge to rethink the approach, not a performance claim.
+
+## Install in Codex
+
+From the root of the project where you want the skill:
 
 ```sh
 git clone https://github.com/aiuci/outcome-maxing.git .agents/skills/outcome-maxing
 ```
 
-Open the project in Codex and invoke `$outcome-maxing`. For example:
+Open that project in Codex and invoke `$outcome-maxing` with your task. The skill is a Markdown file with no executable dependencies.
 
-> Use $outcome-maxing to make this import recoverable. If it stops halfway through, reopening the app should let me resume without losing or duplicating records. Prove it with a disposable import.
-
-The skill is a Markdown instruction file with no executable dependencies. It does not grant access, permission to publish, or permission to change project files beyond the request.
-
-## Sources
-
-The [skill](SKILL.md) credits the ambition and roadmap exercises it builds on. This public edition expresses those exercises in its own words.
+[Read the complete instructions and source credits →](SKILL.md)
