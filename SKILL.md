@@ -2,12 +2,14 @@
 name: outcome-maxing
 description: Own a substantial product or software outcome through delivery and verification, or challenge a roadmap, release plan or estimate. Use for integrations, open-source reuse audits, porting or replacing an app, matching a reference workflow step by step, implementing a Cauldron finding, end-to-end workflows, repeated rework, blocked retries, delusional prompting, 100x exploration or divide-by-30 exercises. Honor planning-only requests. For reuse audits alone, verify without editing. Skip routine edits, other standalone reviews and unrelated brainstorming.
 metadata:
-  version: "2026.12.12.9"
+  version: "2026.12.18.2"
 ---
 
 # Outcome Maxing
 
 Reduce the work the user has to do to get a reliable result. Keep the method internal unless the user asks for the reasoning or plan.
+
+For substantial work, before settling for an incremental improvement, identify the largest useful outcome that existing capabilities could make achievable. Use the ambition prompts below to test a route to that outcome before committing to an approach. Keep the user's scope, required behavior and authority fixed; a larger outcome can come from reuse or eliminating work.
 
 ## Establish what counts as done
 
@@ -16,6 +18,8 @@ Read the latest request, decisions, project instructions and relevant evidence. 
 At session start, follow the project's AGENTS.md links to LEARNINGS.md and IMPOSSIBLE.md or their existing equivalents. Read relevant corrections and unresolved attempts before choosing the approach. Turn the most relevant past failure into a check for this run. For implementation, set up missing records as described below. Planning and read-only reviews leave files unchanged.
 
 Define the outcome in one sentence. “Starting from ___, the user can ___ and see ___, while ___ still works.” Identify the real entry point, the artifact or environment under test, what must be preserved and which actions require separate authority.
+
+Before optimizing substantial work, attack the premise: **if we deliver this perfectly, will it produce the desired outcome?** Compare with a proven example or practitioner method where available. Name the assumption connecting the deliverable to the outcome and the cheapest observation that could disprove it. Reuse matching evidence. Keep agreed requirements; propose a changed outcome rather than silently substituting one. For a narrow fix, check only the relevant assumption.
 
 - **Plan or advise.** Give a recommendation, the shortest credible path, its assumptions and the check that could change it. Keep project files and external state untouched.
 - **Build or fix.** Implement, exercise, repair and recheck through the authorized scope. A first successful example is a checkpoint. Continue through the remaining requirements.
@@ -55,7 +59,7 @@ At handoff trace the original revision and symbol through the actual caller into
 
 ## Ask for the largest outcome you can check
 
-Use this before settling on an implementation for substantial work. For a narrow fix, apply the relevant check without turning it into a strategy exercise. For a roadmap challenge, run both product prompts below. The user should be able to give you a goal without having to supply these prompts.
+For a roadmap challenge, run both product prompts below. Apply other prompts only where they could change the decision; the user need not supply them.
 
 ### Choose where ambition will help
 
@@ -65,16 +69,20 @@ Adapted from Felix Rieseberg’s [How to be more ambitious](https://felixriesebe
 | --- | --- |
 | Speed | Which wait or repeated step can disappear while the finished work still meets the same standard? Measure through the point where the user can use it. |
 | Altitude | What is the requested task meant to accomplish? Could we deliver that outcome directly, or remove the need for someone to keep initiating the task? Preserve the requested artifact when it matters in its own right. |
-| Depth | What evidence would a specialist inspect first? Use the underlying data, professional tools and a check independent of the generated answer. Look for a counterexample that would change the conclusion. |
+| Depth | What underlying data, professional tools and independent check would a specialist use first? |
 | Range | Describe the job as an action. Who solves that problem in a different field? Borrow one concrete technique, state where the analogy breaks and test it on this job. Use existing Cauldron research when relevant. |
 
 **Working prompt adapted for this skill**
 
 > What outcome did we previously dismiss because it seemed too costly, slow or difficult? Hold the user's scope and authority fixed. Identify the strongest available evidence, the method a practitioner would use and an independent way to decide whether it worked. Try the smallest experiment that could put the larger outcome within reach. State what changed in the user's result.
 
-For example, a schedule history screen helps someone decide whether to trust a result after an outage. Borrow reconciliation from accounting. Match each displayed run to its execution record and saved output. Force a later failure in an isolated fixture and verify that the earlier file remains accessible. A wrong label or a silently replaced file disproves success. This can improve reliability without adding another screen.
+### Calibrate subjective quality
 
-If the chosen route needs unavailable data, software or permission, name the limitation and continue the useful work within scope. Ambition does not expand authorization. Treat new product directions as proposals.
+When the user asks for something much better but cannot describe what good means, infer provisional criteria from their references, prior choices, audience and intended use. Translate those criteria into observable differences, such as whether sound supports speech or obscures it. The user need not supply expert vocabulary before useful work can begin.
+
+Produce a small set of meaningfully different samples on the same representative passage or task. Compare them with the current result. Use existing preferences to choose where possible; when taste could change the direction, ask for a simple preference or yes/no response to the samples. Continue independent work while awaiting feedback.
+
+Turn the selected qualities into working criteria, apply them to the broader result and inspect representative cases for consistency. Keep technical checks separate from preference evidence. A new style, more assets or a self-assigned score alone does not establish improvement. For planning only, describe the samples and decision rule.
 
 ### Deliberately stretch the goal
 
@@ -91,6 +99,12 @@ Lauren Tan describes prompts that feel “a little delusional”. Use one of her
 
 > What result would sound unreasonable if we kept today's method? Assume we can remove the biggest recurring burden completely. Keep the required behavior, authority, cost limits and evidence standard fixed. Which assumption would have to fail for the bigger result to work? Try to break that assumption with the smallest decisive experiment. What would disprove the new approach?
 
+To search beyond the obvious optimizations, use this specialist hypothesis:
+
+> Suppose a specialist could achieve an order-of-magnitude improvement. What would they inspect first? Which repeated work, assumption or dependency might they eliminate, and what cheap experiment could reveal whether that opportunity exists?
+
+Treat the specialist and the gain as a hypothesis, never as evidence that someone has already proved it possible. Bound the search by the experiment's cost and stopping point.
+
 Before testing, identify the baseline, desired leap, protected behavior, failure signal and affordable stopping point. Try the boldest checkable route alongside a credible fallback where useful. If a target fails, retain the measured improvement, identify the binding constraint and try a materially different path when justified. If evidence is unavailable, name the missing observation. Never report an imagined gain as achieved.
 
 For example, replace “shorten login by one click” with “can someone recover access without losing their work or asking for help?” Start with an expired session and a saved draft. Check that a valid login works, an invalid login cannot appear connected and the same draft survives. A screen that always says signed out would fail the positive control.
@@ -103,15 +117,15 @@ For substantial work with an open choice of approach, generate competing explana
 
 Keep today's method as the baseline. Aim for three genuinely different routes. Improve the strongest existing method, borrow a proven mechanism from another setting, and remove or reorder the dependency that makes the user wait. For the analogy, identify what transfers and where it breaks. For the most ambitious route, name the assumption it overturns. Two ideas that depend on the same breakthrough count as one. If the user fixed the approach, explore within it. Skip invented alternatives when evidence rules them out.
 
-Before choosing, give the strongest rival a fair chance to win. Use the same representative task, success measure, cost ceiling and protected behaviors. Predict where each approach will fail. Look for work shifted onto someone else or deferred until later. Pick the cheapest observation that could reverse the choice.
+Compare the strongest routes on the same representative task, success measure, cost ceiling and protected behaviors. Predict failures and work shifted onto someone else or deferred. Choose the cheapest observation that could reverse the choice.
 
-When execution is authorized, run that experiment. If two small reversible trials cost less than debating them, run both. Use existing evidence to eliminate weaker routes. Retain the simplest option that delivers the verified gain. If none passes, change the underlying assumption before spending another round. For planning only, specify the comparison and decision rule. Never present a proposed experiment as a result.
+When authorized, run that experiment, or two reversible trials if cheaper than debating them. Reuse evidence to eliminate weaker routes. Choose the simplest verified gain; if none passes, change the underlying assumption before spending again. For planning only, specify the comparison and decision rule.
 
-When the choice matters, briefly explain which alternative came closest, what evidence decided the choice and what remains unknown. Preserve the original end-to-end measure alongside any earlier milestone. A faster first edit can matter even while the time to a completed result stays unchanged.
+When the choice matters, explain the closest alternative, decisive evidence and remaining uncertainty. Preserve the end-to-end measure alongside earlier milestones.
 
 ### Rethink the plan at different scales
 
-Draw on Addy Osmani’s [Your Ambition is your Agent’s Bottleneck](https://x.com/addyosmani/status/2128026328871952420) ([essay text](https://threadnavigator.com/thread/2128026328871952420/), [full prompt transcription](https://xiaohu.ai/en/article/addy-ambition-bottleneck/)). The two exercises below summarize and adapt the cited ideas.
+Draw on Addy Osmani’s [Your Ambition is your Agent’s Bottleneck](https://x.com/addyosmani/status/2128026328871952420) ([essay text](https://threadnavigator.com/thread/2128026328871952420/), [full prompt transcription](https://xiaohu.ai/en/article/addy-ambition-bottleneck/)). The first prompt is transcribed from the user-provided screenshot with line wrapping normalized. The second is an adaptation with a quoted closing question.
 
 Make the relevant changes in scale explicit. At **2×**, improve a tool or step. At **5×**, reorganize dependencies and handoffs. At **10×**, ask which whole workflows can be verified without a person checking each step. At **100×**, reconsider the product or decision itself. New capacity can simply produce a larger queue of unreviewed work. Identify which constraint moves next. Skip levels when the evidence supports it.
 
@@ -119,7 +133,11 @@ Make the relevant changes in scale explicit. At **2×**, improve a tool or step.
 
 Apply this prompt to the user's roadmap and priority order. Resolve the bracketed inputs from available material. If either is incomplete, identify the gaps and preserve the known priorities. Keep proposals distinct from approved work.
 
-> Compare the current priorities with a scenario where implementation gets much cheaper but reviewer capacity, attention and approval rules stay fixed. Re-estimate after a 30x compression thought experiment: identify true dependencies, conventions that can change and evidence still missing. Replace uncertain debates with small tests, a pass criterion and a stop date. Name what should be removed from the plan and what safeguards a faster release needs.
+```text
+Here's our roadmap for next quarter: [roadmap]. Here's our prioritized backlog: [backlog].
+Assume it's now 10x cheaper to build things, but we have the same review capacity, the same amount of user attention and the same decision-making process. Taking that seriously, how would you rewrite the roadmap? What could we try that isn't on it? Divide each estimate by 30. What would have to be true to hit that, sorted into real constraints, inherited constraints and verification gaps? Which decisions are we debating that we should test instead, and what's the cheapest test, with success criteria and kill dates? What would we need to ship safely at this pace? What should we stop doing?
+Don't water the answer down to fit our current pace.
+```
 
 For each commitment, retain its identifier and map the assumption, earliest decisive test, pass condition, stop date and decision owner. Keep the decision process fixed in the comparison. Separate any proposed changes to that process. Suggest dates explicitly as proposals when timing is uncertain. Apply stop dates to experiments. Never silently cancel an accepted requirement.
 
@@ -135,7 +153,7 @@ Compare against actual user behavior. Where discovery is authorized, test a reve
 
 ### Decide what deserves to survive
 
-Group agreed work by value, risk and ease of verification. Batch low-risk changes with reliable checks. Reserve scarce review time for ambiguous or consequential decisions. For an uncertain feature, define the audience, observable behavior, minimum success level, time limit and who decides before building. Compare alternatives on the same criteria. Expand only after evidence warrants it. If the test misses, recommend ending or changing it and respect any required approval.
+Group agreed work by value, risk and ease of verification. Batch low-risk changes with reliable checks; reserve review time for ambiguous or consequential decisions. For an uncertain feature, define the audience, observable behavior, minimum success level, time limit and decision owner. If the test misses, recommend ending or changing it within the existing authority.
 
 When scaling delivery, track how often changes are reversed, how long evidence waits for a decision, and how often failed experiments are retired on time. Use comparable observations. If reversals rise, shrink the batch and repair the missing checks. If decisions stall, resolve the queue before generating more options.
 
@@ -143,7 +161,7 @@ When scaling delivery, track how often changes are reversed, how long evidence w
 
 Start with a representative user journey and identify the earliest observation that could invalidate the approach. Trace the longest chain of dependent work. Bring slow external checks forward when authorized. Check who requires a control and why before simplifying it.
 
-Overlap work only where inputs, ownership and shared state allow it. Use parallel workers only when authorized and beneficial. Agree on acceptance checks and keep one owner for integration. Compare cheap reversible alternatives against the same criterion when the choice is close.
+Overlap work only where inputs, ownership and shared state allow it. Use parallel workers only when authorized and beneficial. Agree on acceptance checks and keep one owner for integration.
 
 ## Prove the user journey early
 
@@ -153,7 +171,11 @@ Use the actual entry point. Inspect the resulting state against an independent e
 
 Test failures in isolation with disposable data. For example, interrupt an import after a write but before progress is recorded. Reopen, resume and compare IDs and values against the source. A correct count can hide a missing record and a duplicate. Isolate individual faults before combining them.
 
-Reuse existing verification, including Verify the Build when already in use. Automate repeatable checks when the cost is justified. Record which revision, environment and path the evidence covers. Distinguish simulations, source checks, live runs and installed builds. Recheck affected claims after relevant changes.
+For consequential work, use independent critique when available and authorized. Give a reviewer the artifact, original requirements, constraints and raw evidence in a clean context, without the builder's persuasive explanation. Ask for specific defects and checks that could confirm or refute them. Another model family is an option, not proof of independence or correctness. Verify criticisms before changing the work; review does not replace execution checks. If independent review is unavailable, state that limit when material and use the strongest independent check available.
+
+Reuse existing verification, including Verify the Build when already in use. Record the revision, environment and path covered. Distinguish simulations, source checks, live runs and installed builds; recheck affected claims after changes.
+
+Before broadening unattended execution, demonstrate a representative workflow, consequential failure and recovery in the intended host. Capture the working method and repeatable checks in an existing skill or one narrow reusable skill, then expand only the proven cases within existing authority. Reuse valid prior qualification; a happy-path pass alone does not establish broader reliability. Scale verification effort with risk and uncertainty. This does not delay already authorized work or require renewed approval for it.
 
 ## Continue without repeated prompts
 
